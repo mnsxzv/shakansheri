@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #3291ff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    color: #2c3e50;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.header-panel { padding: 15px; text-align: center; }
+.header-panel h1 { margin: 5px 0; color: #003d99; text-transform: uppercase; font-size: 24px;}
+.scoreboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+
+.team-card { padding: 12px; font-weight: bold; font-size: 16px; transition: 0.3s; text-align: center;}
+.team-card.active { border: 2px solid #0052cc; background: rgba(0, 82, 204, 0.2); transform: scale(1.05); }
+
+.game-layout { display: flex; gap: 20px; align-items: flex-start; justify-content: center;}
+
+/* Ойын алаңы: 7x7 тор жиегі (24 ұяшық) */
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 95px);
+    grid-template-rows: repeat(7, 95px);
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+}
+
+/* Орталық сурет аймағы (5x5, 2-6 қатарлар, 2-6 бағандар) */
+.mid-cell {
+    grid-row: 2 / 7;
+    grid-column: 2 / 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mid-cell img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Пропорцияларды сақтайды */
+}
+
+.cell {
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-transform: uppercase;
+    /* Орталық суретті периметрлік ұяшықтардың астына орналастырмау */
+    z-index: 10;
+}
+
+/* Ұяшық түрлерінің түстері */
+.cell-start { background: #e1ffdc; color: #2d5a27; border-color: #a8e6a3;}
+.cell-story { background: #e6f3ff; color: #0052cc; border-color: #a3cfff;}
+.cell-surprise { background: #fff9e6; color: #997a00; border-color: #ffe082;}
+.cell-random { background: #f3e6ff; color: #6600cc; border-color: #d1b3ff;}
+
+.side-panel { width: 260px; padding: 25px; display: flex; flex-direction: column; gap: 20px; text-align: center; }
+
+.dice-box {
+    width: 80px; height: 80px; background: white; margin: 0 auto 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: bold; border-radius: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    color: #333;
+}
+
+.glass-btn {
+    width: 100%; padding: 12px; border: none; cursor: pointer;
+    font-weight: bold; font-size: 15px; color: #0052cc; transition: 0.3s;
+    background: rgba(255, 255, 255, 0.9); border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.glass-btn:hover:not([disabled]) { background: white; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15);}
+.glass-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.glass-btn.danger { color: #cc0000; margin-top: auto; }
+
+/* Фигуралар */
+.token-container {
+    position: absolute; bottom: 5px; display: flex; gap: 3px; justify-content: center; width: 100%; flex-wrap: wrap; padding: 0 5px;
+}
+.token { font-size: 20px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4)); animation: pop 0.3s ease-in-out;}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 100;
+    backdrop-filter: blur(5px);
+}
+.modal-content { width: 90%; max-width: 500px; padding: 30px; text-align: center; background: white; border-radius: 20px; }
+.modal-content p { font-size: 16px; line-height: 1.5; color: #333;}
+.hidden { display: none !important; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }

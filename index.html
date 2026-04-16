@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шақан-Шері: Зеректер Ойыны</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header-panel glass">
+            <h1>«Шақан-Шері» интеллектуалды ойыны</h1>
+            <div class="scoreboard">
+                <div id="team-0" class="team-card glass active">🐺 Қасқырлар: <span id="score-0">0</span></div>
+                <div id="team-1" class="team-card glass">🦅 Қырандар: <span id="score-1">0</span></div>
+                <div id="team-2" class="team-card glass">🐎 Тұлпарлар: <span id="score-2">0</span></div>
+                <div id="team-3" class="team-card glass">🐆 Барыстар: <span id="score-3">0</span></div>
+            </div>
+        </div>
+
+        <div class="game-layout">
+            <div id="board" class="board">
+                <div class="mid-cell">
+                    <img src="image_0.png" alt="Кітап мұқабасы">
+                </div>
+                </div>
+
+            <div class="side-panel glass">
+                <div class="turn-info">
+                    <h3>Кезек: <span id="current-team-name">🐺 Қасқырлар</span></h3>
+                </div>
+                <div class="dice-section">
+                    <div id="dice-value" class="dice-box">?</div>
+                    <button id="roll-btn" class="glass-btn">Сүйекті лақтыру</button>
+                </div>
+                <button id="end-game-btn" class="glass-btn danger">Ойынды аяқтау</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <h2 id="modal-title">Тапсырма</h2>
+            <p id="modal-text"></p>
+            <div id="modal-actions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
